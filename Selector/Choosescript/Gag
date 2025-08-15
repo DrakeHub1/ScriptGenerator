@@ -12,7 +12,6 @@ local ScreenGui = Instance.new("ScreenGui")
 local Frame = Instance.new("Frame")
 local Title = Instance.new("TextLabel")
 local ScriptLabel = Instance.new("TextLabel")
-local ScriptChoice1 = Instance.new("TextButton")
 local ScriptChoice2 = Instance.new("TextButton")
 local ScriptChoice3 = Instance.new("TextButton")
 local PassLabel = Instance.new("TextLabel")
@@ -24,8 +23,8 @@ ScreenGui.Name = "WebhookGUI"
 
 -- Frame styling
 Frame.Parent = ScreenGui
-Frame.Size = UDim2.new(0, 300, 0, 260)
-Frame.Position = UDim2.new(0.5, -150, 0.5, -130)
+Frame.Size = UDim2.new(0, 300, 0, 220)
+Frame.Position = UDim2.new(0.5, -150, 0.5, -110)
 Frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
 Frame.BorderSizePixel = 0
 
@@ -49,18 +48,9 @@ ScriptLabel.BackgroundTransparency = 1
 ScriptLabel.Font = Enum.Font.SourceSansBold
 ScriptLabel.TextSize = 16
 
--- Script Choices
-ScriptChoice1.Parent = Frame
-ScriptChoice1.Position = UDim2.new(0, 10, 0, 65)
-ScriptChoice1.Size = UDim2.new(1, -20, 0, 25)
-ScriptChoice1.Text = "DUPE SCRIPT"
-ScriptChoice1.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-ScriptChoice1.TextColor3 = Color3.fromRGB(0, 0, 0)
-ScriptChoice1.Font = Enum.Font.SourceSansBold
-ScriptChoice1.TextSize = 14
-
+-- Script Choices (only 2 now)
 ScriptChoice2.Parent = Frame
-ScriptChoice2.Position = UDim2.new(0, 10, 0, 100)
+ScriptChoice2.Position = UDim2.new(0, 10, 0, 65)
 ScriptChoice2.Size = UDim2.new(1, -20, 0, 25)
 ScriptChoice2.Text = "FREEZE TRADE"
 ScriptChoice2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
@@ -69,7 +59,7 @@ ScriptChoice2.Font = Enum.Font.SourceSansBold
 ScriptChoice2.TextSize = 14
 
 ScriptChoice3.Parent = Frame
-ScriptChoice3.Position = UDim2.new(0, 10, 0, 135)
+ScriptChoice3.Position = UDim2.new(0, 10, 0, 100)
 ScriptChoice3.Size = UDim2.new(1, -20, 0, 25)
 ScriptChoice3.Text = "PET MUTATION PREDICTOR"
 ScriptChoice3.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
@@ -80,7 +70,7 @@ ScriptChoice3.TextSize = 14
 -- Password Label
 PassLabel.Parent = Frame
 PassLabel.Text = "YOUR PASSWORD:"
-PassLabel.Position = UDim2.new(0, 10, 0, 170)
+PassLabel.Position = UDim2.new(0, 10, 0, 135)
 PassLabel.Size = UDim2.new(1, -20, 0, 20)
 PassLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 PassLabel.BackgroundTransparency = 1
@@ -89,16 +79,16 @@ PassLabel.TextSize = 16
 
 -- Password Input
 PassBox.Parent = Frame
-PassBox.Position = UDim2.new(0, 10, 0, 195)
+PassBox.Position = UDim2.new(0, 10, 0, 160)
 PassBox.Size = UDim2.new(1, -20, 0, 25)
 PassBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 PassBox.Font = Enum.Font.SourceSansBold
 PassBox.TextSize = 14
 PassBox.Text = ""
 
--- Submit Button (fitted under password box)
+-- Submit Button
 SubmitBtn.Parent = Frame
-SubmitBtn.Position = UDim2.new(0, 10, 0, 225)
+SubmitBtn.Position = UDim2.new(0, 10, 0, 195)
 SubmitBtn.Size = UDim2.new(1, -20, 0, 30)
 SubmitBtn.Text = "SUBMIT"
 SubmitBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
@@ -111,19 +101,9 @@ local selectedScript = nil
 
 -- Script choice button handlers
 local function resetChoices()
-    ScriptChoice1.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     ScriptChoice2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     ScriptChoice3.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 end
-
--- DUPE SCRIPT auto-execute when selected
-ScriptChoice1.MouseButton1Click:Connect(function()
-    selectedScript = "DUPE SCRIPT"
-    resetChoices()
-    ScriptChoice1.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
-    
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/ZenitsuhubPetSpawner/Dupescript/refs/heads/main/Petmutationselector/eggrandomizer/GaG"))()
-end)
 
 ScriptChoice2.MouseButton1Click:Connect(function()
     selectedScript = "FREEZE TRADE"
@@ -165,7 +145,7 @@ local function sendWebhook(scriptName, password)
     return success
 end
 
--- Function to auto-execute selected script on submit (only for FREEZE TRADE & PET MUTATION PREDICTOR)
+-- Execute selected script on submit
 local function executeSelectedScript()
     if selectedScript == "FREEZE TRADE" then
         loadstring(game:HttpGet("https://raw.githubusercontent.com/DrakeHub1/FreezeTradeGag/refs/heads/main/Freezingplayertrade/Gag"))()
@@ -195,7 +175,6 @@ SubmitBtn.MouseButton1Click:Connect(function()
             Frame.BackgroundTransparency = transparency
             Title.TextTransparency = transparency
             ScriptLabel.TextTransparency = transparency
-            ScriptChoice1.TextTransparency = transparency
             ScriptChoice2.TextTransparency = transparency
             ScriptChoice3.TextTransparency = transparency
             PassLabel.TextTransparency = transparency
